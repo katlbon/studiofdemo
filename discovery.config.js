@@ -38,6 +38,11 @@ module.exports = {
     person: null,
   },
 
+  deliveryPromise: {
+    enabled: true,
+    mandatory: false,
+  },
+
   cart: {
     id: '',
     items: [],
