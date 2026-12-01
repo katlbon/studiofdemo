@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Icon, useUI } from '@faststore/ui'
 import {
-  sessionStore_unstable as sessionStore,
   useCartToggleButton_unstable as useCartToggleButton,
   useSession_unstable as useSession,
 } from '@faststore/core/experimental'
@@ -42,17 +41,14 @@ export default function StudioFHeader({
   // open the global RegionModal itself. Shipping rates are by postal code, so a
   // shopper without one (e.g. only browser GPS coordinates) is asked for it.
   const { openModal, modal: modalOpen } = useUI()
-  const { postalCode } = useSession()
+  const { postalCode, isSessionReady } = useSession()
   const modalOpenRef = useRef(modalOpen)
   modalOpenRef.current = modalOpen
 
-  useEffect(
-    () =>
-      sessionStore.subscribe((session) => {
-        if (!session?.postalCode && !modalOpenRef.current) openModal()
-      }),
-    [openModal]
-  )
+  // Runs once the session has loaded (page load) and whenever the postal code changes.
+  useEffect(() => {
+    if (isSessionReady && !postalCode && !modalOpenRef.current) openModal()
+  }, [isSessionReady, postalCode, openModal])
 
   return (
     <header className={styles.studiofHeader}>
