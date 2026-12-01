@@ -1,8 +1,12 @@
-import { useState } from 'react'
-import { Icon } from '@faststore/ui'
-import { useCartToggleButton_unstable as useCartToggleButton } from '@faststore/core/experimental'
+import { useEffect, useRef, useState } from 'react'
+import { Icon, useUI } from '@faststore/ui'
+import {
+  sessionStore_unstable as sessionStore,
+  useCartToggleButton_unstable as useCartToggleButton,
+  useSession_unstable as useSession,
+} from '@faststore/core/experimental'
 
-import { BagIcon, HeartIcon, SearchIcon, TruckIcon, UserIcon } from './icons'
+import { BagIcon, HeartIcon, PinIcon, SearchIcon, TruckIcon, UserIcon } from './icons'
 import styles from './studiof-header.module.scss'
 
 type Link = { text: string; url: string }
@@ -33,6 +37,22 @@ export default function StudioFHeader({
   const [searchOpen, setSearchOpen] = useState(false)
   const cartButton = useCartToggleButton()
   const count = Number(cartButton['data-items'] ?? 0)
+
+  // Delivery Promise: this custom header replaces the native Navbar, so it has to
+  // open the global RegionModal itself. Shipping rates are by postal code, so a
+  // shopper without one (e.g. only browser GPS coordinates) is asked for it.
+  const { openModal, modal: modalOpen } = useUI()
+  const { postalCode } = useSession()
+  const modalOpenRef = useRef(modalOpen)
+  modalOpenRef.current = modalOpen
+
+  useEffect(
+    () =>
+      sessionStore.subscribe((session) => {
+        if (!session?.postalCode && !modalOpenRef.current) openModal()
+      }),
+    [openModal]
+  )
 
   return (
     <header className={styles.studiofHeader}>
@@ -73,6 +93,15 @@ export default function StudioFHeader({
           <a href={wishlistUrl} aria-label="Lista de deseos" data-header-desktop-only>
             <HeartIcon />
           </a>
+          <button
+            type="button"
+            data-header-location
+            aria-label={postalCode ? `Ubicación: ${postalCode}` : 'Elegir ubicación'}
+            onClick={openModal}
+          >
+            <PinIcon />
+            <span data-header-location-text>{postalCode ?? 'Ubicación'}</span>
+          </button>
           <a href={trackingUrl} aria-label="Rastrear pedido" data-header-desktop-only>
             <TruckIcon />
           </a>

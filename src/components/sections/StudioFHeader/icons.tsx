@@ -53,3 +53,14 @@ export const BagIcon = () => (
     <path d="M4.5 7.5h15l-1 13h-13l-1-13Zm4-.5V6a3.5 3.5 0 0 1 7 0v1" stroke="currentColor" strokeLinejoin="round" />
   </svg>
 )
+
+export const PinIcon = () => (
+  <svg {...base}>
+    <path
+      d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z"
+      stroke="currentColor"
+      strokeLinejoin="round"
+    />
+    <circle cx="12" cy="10" r="2.5" stroke="currentColor" />
+  </svg>
+)

@@ -141,6 +141,19 @@
       }
     }
 
+    [data-header-location] {
+      gap: 4px;
+      align-items: center;
+      font-size: 12px;
+      white-space: nowrap;
+
+      @media (max-width: 1023px) {
+        [data-header-location-text] {
+          display: none;
+        }
+      }
+    }
+
     [data-header-count] {
       position: absolute;
       top: -6px;
