@@ -40,7 +40,7 @@ module.exports = {
 
   deliveryPromise: {
     enabled: true,
-    mandatory: true,
+    mandatory: false,
   },
 
   cart: {

@@ -45,9 +45,20 @@ export default function StudioFHeader({
   const modalOpenRef = useRef(modalOpen)
   modalOpenRef.current = modalOpen
 
-  // Runs once the session has loaded (page load) and whenever the postal code changes.
+  // Ask for the postal code only on the visitor's first visit. After that the
+  // "Ubicación" button is the way to set or change it.
   useEffect(() => {
-    if (isSessionReady && !postalCode && !modalOpenRef.current) openModal()
+    if (!isSessionReady || postalCode || modalOpenRef.current) return
+
+    const PROMPTED_KEY = 'studiof::regionPrompted'
+    try {
+      if (window.localStorage.getItem(PROMPTED_KEY)) return
+      window.localStorage.setItem(PROMPTED_KEY, '1')
+    } catch {
+      // Storage unavailable (e.g. private mode): fall back to asking once per page load.
+    }
+
+    openModal()
   }, [isSessionReady, postalCode, openModal])
 
   return (
