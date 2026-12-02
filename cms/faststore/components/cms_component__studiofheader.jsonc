@@ -49,17 +49,17 @@
     "accountUrl": {
       "title": "Account URL",
       "type": "string",
-      "default": "/account"
+      "default": "/pvt/account"
     },
     "wishlistUrl": {
       "title": "Wishlist URL",
       "type": "string",
-      "default": "/account"
+      "default": "/pvt/account"
     },
     "trackingUrl": {
       "title": "Order tracking URL",
       "type": "string",
-      "default": "/account"
+      "default": "/pvt/account"
     },
     "searchPlaceholder": {
       "title": "Search placeholder",

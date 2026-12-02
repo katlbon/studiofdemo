@@ -27,9 +27,9 @@ export type StudioFHeaderProps = {
 export default function StudioFHeader({
   logo = { src: '/studiof/logo.svg', alt: 'Studio F' },
   links = [],
-  accountUrl = '/account',
-  wishlistUrl = '/account',
-  trackingUrl = '/account',
+  accountUrl = '/pvt/account',
+  wishlistUrl = '/pvt/account',
+  trackingUrl = '/pvt/account',
   searchPlaceholder = 'Buscar',
 }: StudioFHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
