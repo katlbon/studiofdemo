@@ -8,6 +8,11 @@ import {
 import { BagIcon, HeartIcon, PinIcon, SearchIcon, TruckIcon, UserIcon } from './icons'
 import styles from './studiof-header.module.scss'
 
+// Signed-out shoppers go straight to the Studio F sign-in page (VTEX IO theme) and come back
+// to My Account. Going through /pvt/account would end on VTEX's legacy /login page.
+const SIGN_IN_TO_ACCOUNT_URL =
+  'https://demofskb.vtexcommercestable.com.br/api/io/login?returnUrl=%2Fapi%2Fio%2Faccount'
+
 type Link = { text: string; url: string }
 
 export type StudioFHeaderProps = {
@@ -41,7 +46,10 @@ export default function StudioFHeader({
   // open the global RegionModal itself. Shipping rates are by postal code, so a
   // shopper without one (e.g. only browser GPS coordinates) is asked for it.
   const { openModal, modal: modalOpen } = useUI()
-  const { postalCode, isSessionReady } = useSession()
+  const { postalCode, isSessionReady, person } = useSession()
+  const signedIn = Boolean(person?.id)
+  const toAccount = (url: string) =>
+    signedIn || !url.startsWith('/pvt/account') ? url : SIGN_IN_TO_ACCOUNT_URL
   const modalOpenRef = useRef(modalOpen)
   modalOpenRef.current = modalOpen
 
@@ -97,7 +105,7 @@ export default function StudioFHeader({
           <button type="button" aria-label="Buscar" data-header-desktop-only onClick={() => setSearchOpen((v) => !v)}>
             <SearchIcon />
           </button>
-          <a href={wishlistUrl} aria-label="Lista de deseos" data-header-desktop-only>
+          <a href={toAccount(wishlistUrl)} aria-label="Lista de deseos" data-header-desktop-only>
             <HeartIcon />
           </a>
           <button
@@ -109,10 +117,10 @@ export default function StudioFHeader({
             <PinIcon />
             <span data-header-location-text>{postalCode ?? 'Ubicación'}</span>
           </button>
-          <a href={trackingUrl} aria-label="Rastrear pedido" data-header-desktop-only>
+          <a href={toAccount(trackingUrl)} aria-label="Rastrear pedido" data-header-desktop-only>
             <TruckIcon />
           </a>
-          <a href={accountUrl} aria-label="Mi cuenta">
+          <a href={toAccount(accountUrl)} aria-label="Mi cuenta">
             <UserIcon />
           </a>
           <button
