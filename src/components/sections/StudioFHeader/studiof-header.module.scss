@@ -175,6 +175,7 @@
       gap: 8px;
       align-items: center;
       padding: 12px 24px;
+      position: relative;
       border-top: 1px solid #ededed;
 
       input {
@@ -184,6 +185,105 @@
         border: 0;
         outline: none;
       }
+    }
+
+    // Intelligent Search autocomplete, under the search bar
+    [data-search-dropdown] {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: min(100%, 560px);
+      max-height: calc(100vh - 160px);
+      padding: 16px 24px 20px;
+      overflow-y: auto;
+      background: #fff;
+      border-top: 1px solid #ededed;
+      box-shadow: 0 12px 24px rgb(0 0 0 / 12%);
+
+      @media (max-width: 1023px) {
+        width: 100%;
+        padding: 12px 16px 16px;
+      }
+
+      ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+    }
+
+    [data-search-group] + [data-search-group] {
+      margin-top: 16px;
+    }
+
+    [data-search-group-title] {
+      margin: 0 0 8px;
+      color: #757575;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    [data-search-term] {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 6px 0;
+      color: #757575;
+      font-size: 14px;
+      text-decoration: none;
+
+      span {
+        color: #000;
+      }
+
+      strong {
+        font-weight: 600;
+      }
+
+      &:hover span {
+        text-decoration: underline;
+      }
+    }
+
+    [data-search-product] {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 6px 0;
+      color: #000;
+      text-decoration: none;
+
+      img {
+        flex: none;
+        width: 48px;
+        height: 60px;
+        object-fit: cover;
+        background: #f5f5f5;
+      }
+
+      &:hover [data-search-product-name] {
+        text-decoration: underline;
+      }
+    }
+
+    [data-search-product-text] {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    [data-search-product-name] {
+      overflow: hidden;
+      font-size: 13px;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    [data-search-product-price] {
+      font-size: 13px;
+      font-weight: 600;
     }
 
     [data-header-drawer] {
