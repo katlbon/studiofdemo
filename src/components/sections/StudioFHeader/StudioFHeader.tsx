@@ -6,6 +6,7 @@ import {
 } from '@faststore/core/experimental'
 
 import { BagIcon, HeartIcon, PinIcon, SearchIcon, TruckIcon, UserIcon } from './icons'
+import StudioFSearch from './StudioFSearch'
 import styles from './studiof-header.module.scss'
 
 // Signed-out shoppers go straight to the Studio F sign-in page (VTEX IO theme) and come back
@@ -136,12 +137,7 @@ export default function StudioFHeader({
         </div>
       </div>
 
-      {searchOpen && (
-        <form action="/s" method="get" data-header-search role="search">
-          <Icon name="MagnifyingGlass" width={18} height={18} />
-          <input name="q" type="search" placeholder={searchPlaceholder} aria-label={searchPlaceholder} autoFocus />
-        </form>
-      )}
+      {searchOpen && <StudioFSearch placeholder={searchPlaceholder} />}
 
       {menuOpen && (
         <nav data-header-drawer aria-label="Menú">
