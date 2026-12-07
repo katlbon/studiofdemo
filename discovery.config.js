@@ -18,7 +18,7 @@ module.exports = {
     storeId: process.env.NEXT_PUBLIC_STORE_ID || "demofskb",
     workspace: 'master',
     environment: 'vtexcommercestable',
-    hideUnavailableItems: true,
+    hideUnavailableItems: false,
     incrementAddress: false,
   },
 
